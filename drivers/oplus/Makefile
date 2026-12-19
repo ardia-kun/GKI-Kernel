@@ -7,3 +7,13 @@ oplus_compat-$(CONFIG_OPLUS_COMPAT_TOUCHPANEL)	+= touchpanel.o
 oplus_compat-$(CONFIG_OPLUS_COMPAT_DISPLAY)	+= display.o
 oplus_compat-$(CONFIG_OPLUS_COMPAT_CHG)		+= chg.o
 oplus_compat-$(CONFIG_OPLUS_COMPAT_SCHED)	+= sched.o
+
+# Ported from RapliVx/ElationKernel-5.10 (Elation-Oplus)
+obj-$(CONFIG_OPLUS_HEALTHINFO)			+= healthinfo.o
+obj-$(CONFIG_OPLUS_DEVINFO)			+= devinfo.o
+obj-$(CONFIG_OPLUS_SCHED_ASSIST)		+= sched_assist.o
+obj-$(CONFIG_OPLUS_JANK_INFO)			+= jank_info.o
+obj-$(CONFIG_OPLUS_THEIA)			+= theia.o
+obj-$(CONFIG_OPLUS_AFS_CONFIG)			+= afs_config.o
+obj-$(CONFIG_OPLUS_SHELL_TEMP)			+= horae_temp.o
+obj-$(CONFIG_OPLUS_CHARGER_COMPAT)		+= charger_compat.o
