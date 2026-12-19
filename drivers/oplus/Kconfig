@@ -19,12 +19,53 @@ menuconfig OPLUS_FEATURE
 	  assist, health/jank telemetry, device info and stability nodes.
 
 	  Most of these drivers are ported from RapliVx/ElationKernel-5.10.
-	  The Nandswap, Hybridswap and ZSTDN options from that tree are not
-	  included because they need changes to core mm, zram and crypto.
+	  Nandswap, Hybridswap and ZSTDN also touch core mm (swap),
+	  zram and crypto; see their own options below.
 
 	  If unsure, say N.
 
 if OPLUS_FEATURE
+
+config OPLUS_HYBRIDSWAP
+	bool "OPLUS Hybridswap support"
+	depends on ZRAM && MEMCG && ANDROID_VENDOR_HOOKS
+	select HYBRIDSWAP
+	select HYBRIDSWAP_SWAPD
+	select HYBRIDSWAP_CORE
+	default y
+	help
+	  This option enables 100% native OPLUS Hybridswap memory expansion
+	  and management in ZRAM. When enabled, Hybridswap takes priority
+	  over Nandswap, and Nandswap is automatically disabled at runtime/init.
+
+	  If unsure, say Y.
+
+config OPLUS_ZSTDN
+	bool "OPLUS ZSTDN and ZSTDN_O fast compression support"
+	depends on ZRAM
+	select CRYPTO_ZSTDN
+	default y
+	help
+	  This option enables the native OPlus Zstandard-N (zstdn and zstdn_o)
+	  fast compression algorithms specifically designed for ColorOS ZRAM
+	  and HybridSwap. It optimizes the compression window to single 4KB page
+	  boundaries (windowLog=12) and applies negative-level match skipping
+	  to achieve near-LZ4 speed with superior Zstandard compression ratios.
+
+	  If unsure, say Y.
+
+config OPLUS_NANDSWAP
+	bool "OPLUS nandswap support"
+	depends on SWAP
+	default y
+	help
+	  This option enables the OPlus nandswap subsystem, allowing dynamic
+	  RAM expansion (ColorOS dynamic RAM Expansion). It manages swap device
+	  routing, anonymous page eviction, and swapcache dropping.
+	  Note: If CONFIG_HYBRIDSWAP or CONFIG_OPLUS_HYBRIDSWAP is enabled,
+	  Hybridswap takes priority and Nandswap is automatically disabled.
+
+	  If unsure, say Y.
 
 config OPLUS_HEALTHINFO
 	bool "OPLUS healthinfo support"

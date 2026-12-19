@@ -9,6 +9,7 @@ oplus_compat-$(CONFIG_OPLUS_COMPAT_CHG)		+= chg.o
 oplus_compat-$(CONFIG_OPLUS_COMPAT_SCHED)	+= sched.o
 
 # Ported from RapliVx/ElationKernel-5.10 (Elation-Oplus)
+obj-$(CONFIG_OPLUS_NANDSWAP)			+= nandswap_core.o
 obj-$(CONFIG_OPLUS_HEALTHINFO)			+= healthinfo.o
 obj-$(CONFIG_OPLUS_DEVINFO)			+= devinfo.o
 obj-$(CONFIG_OPLUS_SCHED_ASSIST)		+= sched_assist.o
